@@ -1,0 +1,27 @@
+# Credentials — ne jamais committer
+.env
+*.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+.venv-1/
+venv/
+*.egg-info/
+
+# Données locales — historique et exports
+data/
+exports/
+
+# Images de tickets (données personnelles)
+sample_receipts/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

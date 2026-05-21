@@ -1,0 +1,238 @@
+{
+  "annotations": { "list": [] },
+  "description": "Monitoring complet — métriques métier et performances API Azure",
+  "editable": true,
+  "graphTooltip": 1,
+  "panels": [
+
+    { "collapsed": false, "gridPos": { "h": 1, "w": 24, "x": 0, "y": 0 }, "id": 100,
+      "title": "MÉTRIQUES MÉTIER", "type": "row" },
+
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": { "color": { "mode": "thresholds" },
+          "thresholds": { "mode": "absolute", "steps": [ { "color": "blue", "value": null } ] },
+          "unit": "short" }
+      },
+      "gridPos": { "h": 5, "w": 4, "x": 0, "y": 1 }, "id": 10,
+      "options": { "colorMode": "background", "graphMode": "area", "reduceOptions": { "calcs": ["lastNotNull"] } },
+      "targets": [ { "datasource": { "type": "prometheus", "uid": "prometheus" },
+        "expr": "receipt_total_tickets_count", "legendFormat": "Tickets" } ],
+      "title": "Total tickets analysés", "type": "stat"
+    },
+
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": { "color": { "mode": "thresholds" },
+          "thresholds": { "mode": "absolute", "steps": [ { "color": "green", "value": null } ] },
+          "unit": "currencyEUR" }
+      },
+      "gridPos": { "h": 5, "w": 4, "x": 4, "y": 1 }, "id": 11,
+      "options": { "colorMode": "background", "graphMode": "area", "reduceOptions": { "calcs": ["lastNotNull"] } },
+      "targets": [ { "datasource": { "type": "prometheus", "uid": "prometheus" },
+        "expr": "receipt_total_amount_cumul_euros", "legendFormat": "Montant cumulé" } ],
+      "title": "Montant total cumulé (€)", "type": "stat"
+    },
+
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": { "color": { "mode": "thresholds" },
+          "thresholds": { "mode": "absolute", "steps": [ { "color": "green", "value": null } ] },
+          "unit": "currencyEUR" }
+      },
+      "gridPos": { "h": 5, "w": 4, "x": 8, "y": 1 }, "id": 12,
+      "options": { "colorMode": "value", "graphMode": "none", "reduceOptions": { "calcs": ["lastNotNull"] } },
+      "targets": [ { "datasource": { "type": "prometheus", "uid": "prometheus" },
+        "expr": "receipt_total_amount_cumul_euros / receipt_total_tickets_count",
+        "legendFormat": "Moyenne" } ],
+      "title": "Montant moyen par ticket (€)", "type": "stat"
+    },
+
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": { "color": { "mode": "thresholds" },
+          "thresholds": { "mode": "absolute", "steps": [ { "color": "orange", "value": null } ] },
+          "unit": "short" }
+      },
+      "gridPos": { "h": 5, "w": 4, "x": 12, "y": 1 }, "id": 13,
+      "options": { "colorMode": "background", "graphMode": "area", "reduceOptions": { "calcs": ["sum"] } },
+      "targets": [ { "datasource": { "type": "prometheus", "uid": "prometheus" },
+        "expr": "sum(receipt_ticket_items_count)", "legendFormat": "Articles" } ],
+      "title": "Total articles détectés", "type": "stat"
+    },
+
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": { "color": { "mode": "thresholds" },
+          "thresholds": { "mode": "absolute", "steps": [ { "color": "green", "value": null }, { "color": "yellow", "value": 0.8 }, { "color": "red", "value": 0.95 } ] },
+          "unit": "percentunit" }
+      },
+      "gridPos": { "h": 5, "w": 4, "x": 16, "y": 1 }, "id": 14,
+      "options": { "minVizHeight": 75, "minVizWidth": 75, "reduceOptions": { "calcs": ["lastNotNull"] }, "showThresholdMarkers": true },
+      "targets": [ { "datasource": { "type": "prometheus", "uid": "prometheus" },
+        "expr": "rate(receipt_analysis_total{status=\"success\"}[5m]) / rate(receipt_analysis_total[5m])",
+        "legendFormat": "Taux succès" } ],
+      "title": "Taux de succès API", "type": "gauge"
+    },
+
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": { "color": { "mode": "palette-classic" },
+          "custom": { "fillOpacity": 70 }, "unit": "currencyEUR" },
+        "overrides": []
+      },
+      "gridPos": { "h": 9, "w": 12, "x": 0, "y": 6 }, "id": 20,
+      "options": { "barRadius": 0.1, "barWidth": 0.7, "groupWidth": 0.7,
+        "legend": { "calcs": ["sum"], "displayMode": "table", "placement": "bottom" },
+        "tooltip": { "mode": "single" }, "xTickLabelRotation": -30 },
+      "targets": [ { "datasource": { "type": "prometheus", "uid": "prometheus" },
+        "expr": "receipt_ticket_amount_euros", "legendFormat": "{{filename}}" } ],
+      "title": "Montant par ticket (€)", "type": "barchart"
+    },
+
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": { "color": { "mode": "palette-classic" },
+          "custom": { "fillOpacity": 70 }, "unit": "currencyEUR" }
+      },
+      "gridPos": { "h": 9, "w": 12, "x": 12, "y": 6 }, "id": 21,
+      "options": { "barRadius": 0.1, "barWidth": 0.7,
+        "legend": { "calcs": ["sum"], "displayMode": "table", "placement": "bottom" },
+        "tooltip": { "mode": "single" }, "xTickLabelRotation": -30 },
+      "targets": [ { "datasource": { "type": "prometheus", "uid": "prometheus" },
+        "expr": "sum by (merchant) (receipt_ticket_amount_euros)", "legendFormat": "{{merchant}}" } ],
+      "title": "Montant total par marchand (€)", "type": "barchart"
+    },
+
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": { "color": { "mode": "palette-classic" },
+          "custom": { "fillOpacity": 50 }, "unit": "short" }
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 15 }, "id": 22,
+      "options": { "barRadius": 0.1, "barWidth": 0.7,
+        "legend": { "calcs": [], "displayMode": "list", "placement": "bottom" },
+        "tooltip": { "mode": "single" }, "xTickLabelRotation": -30 },
+      "targets": [ { "datasource": { "type": "prometheus", "uid": "prometheus" },
+        "expr": "receipt_ticket_items_count", "legendFormat": "{{filename}}" } ],
+      "title": "Nombre d'articles par ticket", "type": "barchart"
+    },
+
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": { "color": { "mode": "palette-classic" },
+          "custom": { "fillOpacity": 50 }, "unit": "short" }
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 15 }, "id": 23,
+      "options": { "barRadius": 0.1, "barWidth": 0.7,
+        "legend": { "calcs": [], "displayMode": "list", "placement": "bottom" },
+        "tooltip": { "mode": "single" }, "xTickLabelRotation": -30 },
+      "targets": [ { "datasource": { "type": "prometheus", "uid": "prometheus" },
+        "expr": "sum by (merchant) (receipt_ticket_items_count)", "legendFormat": "{{merchant}}" } ],
+      "title": "Nombre d'articles par marchand", "type": "barchart"
+    },
+
+    { "collapsed": false, "gridPos": { "h": 1, "w": 24, "x": 0, "y": 23 }, "id": 101,
+      "title": "PERFORMANCE API AZURE", "type": "row" },
+
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": { "color": { "mode": "thresholds" },
+          "mappings": [ { "options": { "0": { "color": "red", "index": 0, "text": "Indisponible" }, "1": { "color": "green", "index": 1, "text": "Disponible" } }, "type": "value" } ],
+          "thresholds": { "mode": "absolute", "steps": [ { "color": "red", "value": null }, { "color": "green", "value": 1 } ] } }
+      },
+      "gridPos": { "h": 5, "w": 4, "x": 0, "y": 24 }, "id": 30,
+      "options": { "colorMode": "background", "graphMode": "none", "reduceOptions": { "calcs": ["lastNotNull"] } },
+      "targets": [ { "datasource": { "type": "prometheus", "uid": "prometheus" },
+        "expr": "receipt_api_availability", "legendFormat": "Disponibilité" } ],
+      "title": "Disponibilité API Azure", "type": "stat"
+    },
+
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": { "color": { "mode": "thresholds" },
+          "thresholds": { "mode": "absolute", "steps": [ { "color": "green", "value": null }, { "color": "yellow", "value": 5 }, { "color": "red", "value": 15 } ] },
+          "unit": "s" }
+      },
+      "gridPos": { "h": 5, "w": 4, "x": 4, "y": 24 }, "id": 31,
+      "options": { "colorMode": "value", "graphMode": "area", "reduceOptions": { "calcs": ["mean"] } },
+      "targets": [ { "datasource": { "type": "prometheus", "uid": "prometheus" },
+        "expr": "rate(receipt_analysis_latency_seconds_sum[5m]) / rate(receipt_analysis_latency_seconds_count[5m])",
+        "legendFormat": "Latence moy." } ],
+      "title": "Latence moyenne (5 min)", "type": "stat"
+    },
+
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": { "color": { "mode": "thresholds" },
+          "thresholds": { "mode": "absolute", "steps": [ { "color": "green", "value": null }, { "color": "yellow", "value": 10 }, { "color": "red", "value": 25 } ] },
+          "unit": "s" }
+      },
+      "gridPos": { "h": 5, "w": 4, "x": 8, "y": 24 }, "id": 32,
+      "options": { "colorMode": "value", "graphMode": "none", "reduceOptions": { "calcs": ["lastNotNull"] } },
+      "targets": [ { "datasource": { "type": "prometheus", "uid": "prometheus" },
+        "expr": "histogram_quantile(0.95, rate(receipt_analysis_latency_seconds_bucket[5m]))",
+        "legendFormat": "p95" } ],
+      "title": "Latence p95", "type": "stat"
+    },
+
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": { "color": { "mode": "palette-classic" },
+          "custom": { "fillOpacity": 20, "lineWidth": 2 }, "unit": "s" }
+      },
+      "gridPos": { "h": 9, "w": 12, "x": 0, "y": 29 }, "id": 40,
+      "options": { "legend": { "calcs": ["mean", "max", "min"], "displayMode": "table", "placement": "bottom" } },
+      "targets": [
+        { "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "expr": "rate(receipt_analysis_latency_seconds_sum[1m]) / rate(receipt_analysis_latency_seconds_count[1m])",
+          "legendFormat": "Moy (1 min)" },
+        { "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "expr": "histogram_quantile(0.95, rate(receipt_analysis_latency_seconds_bucket[1m]))",
+          "legendFormat": "p95 (1 min)" }
+      ],
+      "title": "Latence API dans le temps", "type": "timeseries"
+    },
+
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": { "color": { "mode": "palette-classic" },
+          "custom": { "fillOpacity": 20, "lineWidth": 2 } }
+      },
+      "gridPos": { "h": 9, "w": 12, "x": 12, "y": 29 }, "id": 41,
+      "options": { "legend": { "calcs": ["sum"], "displayMode": "table", "placement": "bottom" } },
+      "targets": [
+        { "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "expr": "rate(receipt_analysis_total{status=\"success\"}[1m])", "legendFormat": "Succès / s" },
+        { "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "expr": "rate(receipt_analysis_total{status=\"error\"}[1m])", "legendFormat": "Erreurs / s" }
+      ],
+      "title": "Taux d'analyses par statut", "type": "timeseries"
+    }
+
+  ],
+  "refresh": "5s",
+  "schemaVersion": 38,
+  "tags": ["receipts", "monitoring", "azure"],
+  "templating": { "list": [] },
+  "time": { "from": "now-1h", "to": "now" },
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "Tickets de Casse - Monitoring",
+  "uid": "receipts-monitoring",
+  "version": 2
+}
